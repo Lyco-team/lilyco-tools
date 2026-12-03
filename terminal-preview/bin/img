@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+if [[ $# -ne 1 ]]; then
+    printf '用法：img 图片路径\n' >&2
+    exit 2
+fi
+
+if ! image=$(realpath -e -- "$1") || [[ ! -f "$image" || ! -r "$image" ]]; then
+    printf '无法读取图片：%s\n' "$1" >&2
+    exit 1
+fi
+
+if [[ -t 0 && -t 1 ]] && command -v kitten >/dev/null; then
+    if kitten icat --detect-support --detection-timeout=2 2>/dev/null; then
+        exec kitten icat --stdin=no --transfer-mode=stream --fit=both -- "$image"
+    fi
+elif command -v konsole >/dev/null && [[ -n ${WAYLAND_DISPLAY:-${DISPLAY:-}} ]]; then
+    viewer=$(realpath -e -- "$0")
+    exec konsole --new-tab --hold -e "$viewer" "$image"
+fi
+
+exec xdg-open "$image"
