@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Codex 0.173 recognizes Kitty graphics from the program name, but does not list Konsole.
+# Test the real terminal before supplying the hint to just the Codex process.
+# Leave multiplexer detection and keyboard handling to Codex.
+if [[ -t 0 && -t 1 && -n ${KONSOLE_VERSION:-} &&
+      -z ${TMUX:-}${TMUX_PANE:-}${ZELLIJ:-}${ZELLIJ_SESSION_NAME:-}${ZELLIJ_VERSION:-} ]] &&
+    command -v kitten >/dev/null &&
+    kitten icat --detect-support --detection-timeout=2 2>/dev/null; then
+    exec env TERM_PROGRAM=Konsole-kitty-graphics codex "$@"
+fi
+
+exec codex "$@"

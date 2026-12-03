@@ -10,6 +10,7 @@ Lilyco system & commercial infrastructure suite: files, grep, binfmt, plc, licen
 - `lilyco-grep`
 - `lilyco-binfmt`
 - `lilyco-plc`
+- [Terminal Preview](terminal-preview/README.md) 终端图片预览和 Codex 的 Konsole 启动器
 
 ## 快速开始
 
